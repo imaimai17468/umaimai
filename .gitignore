@@ -34,10 +34,6 @@ yarn-error.log*
 .env*
 !.env.local.example
 
-# cloudflare
-.open-next
-.wrangler
-
 # typescript
 *.tsbuildinfo
 next-env.d.ts

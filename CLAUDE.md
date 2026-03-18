@@ -7,7 +7,7 @@
 - **Language**: TypeScript (厳格モード, tsgo)
 - **Styling**: Tailwind CSS, shadcn/ui
 - **Testing**: Vitest, React Testing Library
-- **Backend**: Cloudflare D1 + Better Auth + Drizzle ORM
+- **Backend**: Vercel + Better Auth
 - **Build**: Bun
 - **Lint**: oxlint
 - **Format**: oxfmt
@@ -74,29 +74,14 @@ const orgData = await auth.api.getFullOrganization({
 });
 ```
 
-- **データ取得は Server Component で `auth.api` を使う**（DB 直接クエリで二重実装しない）
+- **データ取得は Server Component で `auth.api` を使う**
 - **クライアントでの更新後は `router.refresh()` で Server Component を再実行**
 - `authClient`（`better-auth/react`）はクライアント専用 — 招待送信・メンバー削除などの mutation に使う
-
-### DB操作
-
-```bash
-bun run db:generate                # マイグレーションSQL生成
-bun run db:push                    # リモートDBにスキーマ反映
-bun run db:push:local              # ローカルDBにスキーマ反映
-bun run db:seed:local              # ローカルDBにシードデータ投入
-bun run db:studio                  # Drizzle Studio（DBブラウザ）起動
-bun run db:pull                    # リモートDBからスキーマ取得
-```
 
 ### 本番環境
 
 - **本番 URL**: `https://artisense.org`
-- **ホスティング**: Cloudflare Pages + D1
-- `drizzle-kit push` がインデックス競合で失敗する場合、Wrangler で直接 SQL を実行する:
-  ```bash
-  npx wrangler d1 execute artisense --remote --command "CREATE TABLE IF NOT EXISTS ..."
-  ```
+- **ホスティング**: Vercel
 
 ### CLI パッケージ (`cli/`)
 
